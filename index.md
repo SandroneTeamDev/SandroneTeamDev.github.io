@@ -178,3 +178,36 @@ ROM 移植（Porting）是指将一个设备（Source Device）的 Android 系�
 <p align="center">
   <sub>Built with ❤️ by <b>SandroneTeam</b> — Powered by Open Source</sub>
 </p>
+<!-- 把这段代码放在 index.md 的最底下 -->
+
+<!-- 引入刚才写的 CSS -->
+<link rel="stylesheet" href="/assets/style.css">
+
+<!-- 切换按钮 -->
+<button id="theme-toggle" title="切换深色模式">🌙</button>
+
+<script>
+  // 1. 检查用户之前的选择或系统偏好
+  const toggleButton = document.getElementById('theme-toggle');
+  const currentTheme = localStorage.getItem('theme');
+  
+  // 如果之前保存过 dark，或者系统偏好是 dark，则应用深色
+  if (currentTheme === 'dark' || (!currentTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    toggleButton.innerText = '☀️';
+  }
+
+  // 2. 点击按钮时的逻辑
+  toggleButton.addEventListener('click', function() {
+    let theme = document.documentElement.getAttribute('data-theme');
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+      toggleButton.innerText = '🌙';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+      toggleButton.innerText = '☀️';
+    }
+  });
+</script>
