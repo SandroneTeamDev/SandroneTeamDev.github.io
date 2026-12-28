@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>移植文档 · SandroneTeamDev</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="./index.html">Sandrone<span>TeamDev</span></a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <ul class="nav-links">
+        <li><a href="./index.html">首页</a></li>
+        <li><a href="./projects.html">项目</a></li>
+        <li><a href="./about.html">团队</a></li>
+        <li><a class="active" href="./docs.html">移植文档</a></li>
+        <li><a href="https://github.com/SandroneTeamDev" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>安卓移植常识</h1>
+      <p>设备适配过程中的基础概念、常见文件与排障思路。</p>
+    </section>
+
+    <section class="section">
+      <div class="info-card">
+        <h3>Init 三件套</h3>
+        <p>设备适配里常见的初始化配置通常包括：</p>
+        <ul>
+          <li><code>init.rc</code>：通用初始化脚本</li>
+          <li><code>init.&lt;device&gt;.rc</code>：设备专属初始化脚本</li>
+          <li><code>ueventd.&lt;device&gt;.rc</code>：设备节点权限与 uevent 规则</li>
+        </ul>
+        <p>这些文件通常从原厂固件提取，再按新 ROM 的分区与权限要求调整。</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Vendor / ODM 分区</h3>
+        <p>
+          vendor 通常包含硬件抽象层、专有库与设备配置；ODM 更贴近具体机型。
+          跨设备移植时，要重点核对 SELinux 策略、专有 blob、fstab 与 init 脚本。
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>内核与模块</h3>
+        <p>
+          需要匹配目标 Android 版本与 ACK 分支，同时确认 Wi-Fi、相机、显示、触控等模块的签名与依赖。
+          驱动补丁要尽量小步验证，避免一次性改太多变量。
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>排障顺序</h3>
+        <ol>
+          <li>确认能否过 bootloader 与内核早期启动。</li>
+          <li>看串口 / last_kmsg / logcat 定位卡在哪一步。</li>
+          <li>先保证存储与显示可用，再处理音频、相机、传感器。</li>
+          <li>每改一个点就记录，避免问题叠加。</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © SandroneTeamDev ·
+      <a href="https://github.com/SandroneTeamDev" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="./assets/main.js"></script>
+</body>
+</html>
