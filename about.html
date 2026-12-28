@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>团队 · SandroneTeamDev</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="./index.html">Sandrone<span>TeamDev</span></a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <ul class="nav-links">
+        <li><a href="./index.html">首页</a></li>
+        <li><a href="./projects.html">项目</a></li>
+        <li><a class="active" href="./about.html">团队</a></li>
+        <li><a href="./docs.html">移植文档</a></li>
+        <li><a href="https://github.com/SandroneTeamDev" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>关于 SandroneTeamDev</h1>
+      <p>一群热爱 Android 定制生态的学生开发者，专注把新系统带到更多设备上。</p>
+    </section>
+
+    <section class="section">
+      <div class="info-card">
+        <h3>我们在做什么</h3>
+        <p>
+          我们围绕小米 / MediaTek 设备的系统移植展开工作，同时把重复流程沉淀成工具：
+          内核编译、vendor/ODM 重构、Init 配置整理、Recovery 构建，以及用 Rust 编写的本地 AI 网关与 Android 固件工具。
+        </p>
+      </div>
+
+      <div class="info-card">
+        <h3>技术栈</h3>
+        <ul class="chip-list">
+          <li class="chip">Rust</li>
+          <li class="chip">Kotlin / Compose</li>
+          <li class="chip">Linux Kernel</li>
+          <li class="chip">Android Init</li>
+          <li class="chip">Vendor / ODM</li>
+          <li class="chip">Makefile</li>
+          <li class="chip">Repo / Monorepo</li>
+          <li class="chip">CI / CD</li>
+          <li class="chip">MTK</li>
+          <li class="chip">Gemini API</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>原则</h3>
+        <ul>
+          <li>先让设备能跑，再让体验顺手，最后再谈好看。</li>
+          <li>能脚本化的流程不靠手工重复。</li>
+          <li>环境可复现，配置可迁移，文档写清楚。</li>
+          <li>少依赖、多理解；少魔法、多注释。</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>加入与联系</h3>
+        <p>
+          对小米设备移植、Rust 工具链或本地 AI 工具感兴趣，可以在 GitHub 提 Issue 或 PR，
+          也欢迎直接到组织主页看看正在维护的仓库。
+        </p>
+        <p>
+          <a class="btn btn-primary" href="https://github.com/SandroneTeamDev" target="_blank" rel="noopener">访问 GitHub 组织</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © SandroneTeamDev ·
+      <a href="https://github.com/SandroneTeamDev" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="./assets/main.js"></script>
+</body>
+</html>
