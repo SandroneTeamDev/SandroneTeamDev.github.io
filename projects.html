@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>项目 · SandroneTeamDev</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="./index.html">Sandrone<span>TeamDev</span></a>
+      <button class="nav-toggle" aria-label="菜单">☰</button>
+      <ul class="nav-links">
+        <li><a href="./index.html">首页</a></li>
+        <li><a class="active" href="./projects.html">项目</a></li>
+        <li><a href="./about.html">团队</a></li>
+        <li><a href="./docs.html">移植文档</a></li>
+        <li><a href="https://github.com/SandroneTeamDev" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-head">
+      <h1>项目总览</h1>
+      <p>数据直接来自 GitHub 组织仓库，按最近更新时间排序；API 限流时自动使用本地兜底数据。</p>
+    </section>
+
+    <section class="section">
+      <div class="project-grid" id="all-projects">
+        <p>正在加载项目…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      © SandroneTeamDev ·
+      <a href="https://github.com/SandroneTeamDev" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
+
+  <script src="./assets/main.js"></script>
+</body>
+</html>
